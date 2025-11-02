@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  backend:
+    container_name: monetra-backend
+    build: .
+    ports:
+      - "4000:4000"
+    env_file:
+      - .env
+    depends_on:
+      - mongo
+    restart: unless-stopped
+    volumes:
+      - .:/app
+    command: npm run dev
+    networks:
+      - monetra-net
+
+  mongo:
+    container_name: monetra-mongo
+    image: mongo:6
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    restart: unless-stopped
+    networks:
+      - monetra-net
+
+volumes:
+  mongo-data:
+
+networks:
+  monetra-net:
